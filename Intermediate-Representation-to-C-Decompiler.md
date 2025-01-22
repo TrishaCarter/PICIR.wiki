@@ -14,19 +14,19 @@ This GitHub consists of two Python files, where "test.py" is the test case being
 
 # Handling operations
   - Handles all simple arithmetic operations including:
-      % - modulus
-      ^ - xor
-      & - bitwise and
-      | - bitwise or
-      - - subtraction
-      + - addition
-      < - less than
-      > - greater than
-      * - multiplication
-      / - division
-      >> - right shift
-      << - left shift
-      = - set equal to
+      modulus
+      xor
+      bitwise and
+      bitwise or
+      subtraction
+      addition
+      less than
+      greater than
+      multiplication
+      division
+      right shift
+      left shift
+      set equal to
 
 # Handling variables
   - Given primitive types, convert to C variable types
