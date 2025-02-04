@@ -1,5 +1,7 @@
 This GitHub consists of two Python files, where "test.py" is a test case being used throughout our C -> IR -> C compilation/decompilation process. The second is "decompiler.py" that parses tokens from the input function in order to translate to C code. 
 
+End of C -> IR -> C pipeline; can see full process here: https://github.com/dubya62/optimizinator69420.
+
 # Generating C code
   - Places items that do not need handling
       - ex. Importing libraries
