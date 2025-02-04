@@ -1,4 +1,4 @@
-This GitHub consists of two Python files, where "test.py" is the test case being used throughout our C -> IR -> C compilation/decompilation process. The second is "decompiler.py" that parses tokens from the input function in order to translate to C code. 
+This GitHub consists of two Python files, where "test.py" is a test case being used throughout our C -> IR -> C compilation/decompilation process. The second is "decompiler.py" that parses tokens from the input function in order to translate to C code. 
 
 # Generating C code
   - Places items that do not need handling
@@ -27,6 +27,7 @@ This GitHub consists of two Python files, where "test.py" is the test case being
       right shift,
       left shift,
       set equal to
+  - Handles more complex operators like access (list access), ref & Derek (pointers), call, and labels
 
 # Handling variables
   - Given primitive types, convert to C variable types
