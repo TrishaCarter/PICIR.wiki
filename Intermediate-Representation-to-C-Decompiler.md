@@ -29,7 +29,7 @@ End of C -> IR -> C pipeline; can see full process here: https://github.com/duby
       right shift,
       left shift,
       set equal to
-  - Handles more complex operators like access (list access), ref & Derek (pointers), call, and labels
+  - Handles more complex operators like access (list access), ref & deref (pointers), call, and labels
 
 # Handling variables
   - Given primitive types, convert to C variable types
