@@ -87,6 +87,7 @@ TEST_TOKENS = ['#7', '=', '#1', '<', '2', ';',
                 'return', ';'
                 ]
 TEST_FUNCTION = Function(TEST_NAME, TEST_INPUT_VARIABLES, TEST_TOKENS)
-COMPILED_CODE = IRToCDecompiler(TEST_FUNCTION, TEST_TYPES, TEST_INCLUDED_LIBRARIES, TEST_EXTERNAL_VARIABLES).generate_c_code()```
+COMPILED_CODE = IRToCDecompiler(TEST_FUNCTION, TEST_TYPES, TEST_INCLUDED_LIBRARIES, TEST_EXTERNAL_VARIABLES).generate_c_code()
+```
 
 The resulting code in C has been checked with **cppcheck** and **GCC's -Wpedantic** to ensure it can hold up to the C standard, as well as check for portability issues across 64-bit operating systems. With the test cases we have now, the resulting code theoretically would also compile on a 32-bit system, but we have no way to know for sure at this time. 
