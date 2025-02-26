@@ -2,11 +2,12 @@ This GitHub consists of two Python files, where "test.py" is a test case being u
 
 End of C -> IR -> C pipeline; can see full process here: https://github.com/dubya62/optimizinator69420.
 
+Object-oriented around the language being converted to from IR so that multiple languages could be added in the future. 
+
+# IRToCDecomplier Class
+
 # Generating C code
-  - Places items that do not need handling
-      - ex. Importing libraries
-  - structures C function with name, arguments, and brackets
-  - appends results of token handling function with proper indentation
+  - Takes in an IR Function object containing: ###mapping of variable to respective types ex. "#1":"i32", ###required libraries ex. ["include <stdio.h>"], and ###any external libraries required ex. {"#3":"printf"}
 
 # Handling tokens
   - iterates through token list to call necessary functions dependent on token
