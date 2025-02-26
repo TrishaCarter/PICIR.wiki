@@ -1,6 +1,6 @@
-The primary file, "decompiler.py" that parses tokens from the input function in order to translate to C code. 
+The primary file, `"decompiler.py"` that parses tokens from the input function in order to translate to C code. 
 
-End of C -> IR -> C pipeline; can see full process here: https://github.com/dubya62/optimizinator69420.
+End of `C -> IR -> C pipeline`; can see full process here: https://github.com/dubya62/optimizinator69420.
 
 Object-oriented around the language being converted to from IR so that multiple languages could be added in the future. 
 
@@ -8,9 +8,9 @@ Object-oriented around the language being converted to from IR so that multiple 
 
 # Generating C code
   - Takes in an IR Function object containing:
-     * mapping of variable to respective types ex. "#1":"i32", 
-     * required libraries ex. ["include <stdio.h>"], and 
-     * any external libraries required ex. {"#3":"printf"}
+     * mapping of variable to respective types ex. `"#1":"i32"`, 
+     * required libraries ex. `["include <stdio.h>"]`, and 
+     * any external libraries required ex. `{"#3":"printf"}`
 
   - Always includes stdint.h for portability of variable types across architectures.
   - Calls the below functions to parse through the IR tokens, where each line of C code is an index in a list.
@@ -21,7 +21,7 @@ Object-oriented around the language being converted to from IR so that multiple 
   - Processes IR tokens and translates them into C statements.
 
 # Handling if-else blocks
-  - Contains a "parse_block" function that handles any code within the if & else statements, including recursive if & else handling.
+  - Contains a `"parse_block"` function that handles any code within the if & else statements, including recursive if & else handling.
 
 # Handling operations
   - Handles all simple arithmetic operations including:
@@ -41,11 +41,11 @@ Object-oriented around the language being converted to from IR so that multiple 
   - Handles more complex operators like access (list access), ref & deref (pointers), call, and goto
 
 # Handling variables
-  - Given primitive types, map to C variable types using the stdint.h library to ensure our goal of platform independence.
+  - Given primitive types, map to C variable types using the `stdint.h` library to ensure our goal of platform independence.
 
 # Usage & Testing
 Example test case can be seen with test.py:
-`class Function:
+```class Function:
     def __init__(self, name:str, input_variables:list[str], tokens:list[str]):
         self.name = name
         self.input_variables = input_variables
@@ -87,6 +87,6 @@ TEST_TOKENS = ['#7', '=', '#1', '<', '2', ';',
                 'return', ';'
                 ]
 TEST_FUNCTION = Function(TEST_NAME, TEST_INPUT_VARIABLES, TEST_TOKENS)
-COMPILED_CODE = IRToCDecompiler(TEST_FUNCTION, TEST_TYPES, TEST_INCLUDED_LIBRARIES, TEST_EXTERNAL_VARIABLES).generate_c_code()`
+COMPILED_CODE = IRToCDecompiler(TEST_FUNCTION, TEST_TYPES, TEST_INCLUDED_LIBRARIES, TEST_EXTERNAL_VARIABLES).generate_c_code()```
 
-The resulting code in C has been checked with cppcheck and GCC's -Wpedantic to ensure it can hold up to the C standard, as well as check for portability issues across 64-bit operating systems. With the test cases we have now, the resulting code theoretically would also compile on a 32-bit system, but we have no way to know for sure at this time. 
+The resulting code in C has been checked with **cppcheck** and **GCC's -Wpedantic** to ensure it can hold up to the C standard, as well as check for portability issues across 64-bit operating systems. With the test cases we have now, the resulting code theoretically would also compile on a 32-bit system, but we have no way to know for sure at this time. 
