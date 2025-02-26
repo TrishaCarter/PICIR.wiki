@@ -7,7 +7,7 @@ Object-oriented around the language being converted to from IR so that multiple 
 # IRToCDecomplier Class
 
 # Generating C code
-  - Takes in an IR Function object containing: ###mapping of variable to respective types ex. "#1":"i32", ###required libraries ex. ["include <stdio.h>"], and ###any external libraries required ex. {"#3":"printf"}
+  - Takes in an IR Function object containing: ### mapping of variable to respective types ex. "#1":"i32", ### required libraries ex. ["include <stdio.h>"], and ### any external libraries required ex. {"#3":"printf"}
 
 # Handling tokens
   - iterates through token list to call necessary functions dependent on token
