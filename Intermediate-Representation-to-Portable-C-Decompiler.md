@@ -38,7 +38,7 @@ Object-oriented around the language being converted to from IR so that multiple 
       right shift,
       left shift,
       set equal to
-  - Handles more complex operators like access (list access), ref & deref (pointers), call, and goto
+  - Handles more complex operators like access (list access), ref & deref (pointers), call, goto, labels, and external variables
 
 # Handling variables
   - Given primitive types, map to C variable types using the `stdint.h` library to ensure our goal of platform independence.
