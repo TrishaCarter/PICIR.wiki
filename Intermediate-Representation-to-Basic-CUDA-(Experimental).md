@@ -1,0 +1,1 @@
+Users can choose to have their submitted code back in C or CUDA.
