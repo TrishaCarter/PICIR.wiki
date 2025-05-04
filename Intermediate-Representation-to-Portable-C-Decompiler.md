@@ -29,8 +29,9 @@ _Formatting_ – Adds newlines and generates final C code string.
 Uses a custom Token class with markers like:
 #FUNC, #TYPE, #STRUCT, #UNION, #ENUM, #FUNCCALL
 "ref", "access"
+which can be found in the lexer.py and normalizer.py
 
-Example Use
+### Example Use
 ```
 from ir_to_c_decompiler import IRToCDecompiler
 tokens = [...]  # List of Token instances
@@ -38,4 +39,23 @@ libraries = ["stdio.h", "stdlib.h"]
 decompiler = IRToCDecompiler()
 c_code = decompiler.generate_c_code(tokens, libraries)
 print(c_code)
+```
+where test tokens may look like this:
+```
+TEST_TOKENS = ['#3', '=', '0', ';', 
+                '@1', ':', 
+                '#5', '=', '#3', '<', '10', ';', 
+                'if', '#5', '{', 
+                '#7', '=', '"Hello, World!\\n"', ';', 
+                '#4', 'call', '#7', ';', 
+                '#3', ';', 
+                '#3', '=', '#3', '+', '1', ';', 
+                'goto', '@3', ';', '}', 
+                'else', '{',
+                # '#3', '=', '#3', '+', '1', ';',
+                '}', 
+                '@0', ':',  
+                '#6', '=', '0', ';', 
+                '#8', 'access', '0', '=', '#6', ';', 
+                'return', ';']
 ```
