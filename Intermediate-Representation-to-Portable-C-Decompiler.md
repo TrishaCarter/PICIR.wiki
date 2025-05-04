@@ -19,7 +19,7 @@ generate_c_code(tokens, libraries)
 The main method for decompilation. Processing steps include:
 _Include Headers_ – Adds necessary includes.
 _Normalize Chained Assignments_ – Converts multiple assignment patterns.
-_Type Casts and Reference_s – Rewrites cast, ref, and access appropriately.
+_Type Casts and References_ – Rewrites cast, ref, and access appropriately.
 _Handle Structs, Unions, Enums_ – Converts to proper C declarations.
 _Function Definitions_ – Parses function signatures and bodies.
 _Comma-Separated Assignment Fixes_ – Resolves complex multi-variable assignments.
