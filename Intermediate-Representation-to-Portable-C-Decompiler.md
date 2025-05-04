@@ -1,93 +1,41 @@
 The primary file, `"decompiler.py"` that parses tokens from the input function in order to translate to C code. 
 
-End of `C -> IR -> C pipeline`; can see full process here: https://github.com/dubya62/optimizinator69420.
+End of `C -> IR -> C pipeline`; can see full process here: https://github.com/dubya62/optimizer.
 
-Object-oriented around the language being converted to from IR so that multiple languages could be added in the future. 
+️# IR to C Decompiler - Documentation
+## Overview
+The IR to C Decompiler is a Python-based tool that converts an internal intermediate representation (IR) of C-like code into valid C source code. It handles various IR constructs such as type declarations, function definitions, struct/union/enum handling, casting, and complex assignment expressions.
 
-# IRToCDecomplier Class
+## Project Structure
+### IRToCDecompiler Class
+The core class responsible for translating IR tokens into C code. The translation happens primarily inside the method generate_c_code.
+Modules and Functions
+get_type(toks: list[Token])
+**Purpose:** Converts type-related tokens like #TYPE, #STRUCT, #UNION, or #ENUM into valid C syntax.
+handle_multiple_set(tokens)
+**Purpose:** Normalizes chained assignments (x = y = z) into sequential assignments.
+### IRToCDecompiler Class
+generate_c_code(tokens, libraries)
+The main method for decompilation. Processing steps include:
+_Include Headers_ – Adds necessary includes.
+_Normalize Chained Assignments_ – Converts multiple assignment patterns.
+_Type Casts and Reference_s – Rewrites cast, ref, and access appropriately.
+_Handle Structs, Unions, Enums_ – Converts to proper C declarations.
+_Function Definitions_ – Parses function signatures and bodies.
+_Comma-Separated Assignment Fixes_ – Resolves complex multi-variable assignments.
+_Type Inference and Substitution_ – Detects untyped vars and replaces consistently.
+_Formatting_ – Adds newlines and generates final C code string.
+### Token Handling Logic
+Uses a custom Token class with markers like:
+#FUNC, #TYPE, #STRUCT, #UNION, #ENUM, #FUNCCALL
+"ref", "access"
 
-# Generating C code
-  - Takes in an IR Function object containing:
-     * mapping of variable to respective types ex. `"#1":"i32"`, 
-     * required libraries ex. `["include <stdio.h>"]`, and 
-     * any external libraries required ex. `{"#3":"printf"}`
-
-  - Always includes stdint.h for portability of variable types across architectures.
-  - Calls the below functions to parse through the IR tokens, where each line of C code is an index in a list.
-
-  **- Returns formatted C code as a string.**
-
-# Handling tokens
-  - Processes IR tokens and translates them into C statements.
-
-# Handling if-else blocks
-  - Contains a `"parse_block"` function that handles any code within the if & else statements, including recursive if & else handling.
-
-# Handling operations
-  - Handles all simple arithmetic operations including:
-      modulus,
-      xor,
-      bitwise and,
-      bitwise or,
-      subtraction,
-      addition,
-      less than,
-      greater than,
-      multiplication,
-      division,
-      right shift,
-      left shift,
-      set equal to
-  - Handles more complex operators like access (list access), ref & deref (pointers), call, goto, labels, and external variables
-
-# Handling variables
-  - Given primitive types, map to C variable types using the `stdint.h` library to ensure our goal of platform independence.
-
-# Usage & Testing
-Example test case can be seen with test.py:
-```class Function:
-    def __init__(self, name:str, input_variables:list[str], tokens:list[str]):
-        self.name = name
-        self.input_variables = input_variables
-        self.tokens = tokens
-TEST_INCLUDED_LIBRARIES = ["#include <stdio.h>"]
-TEST_EXTERNAL_VARIABLES = {"#3":"printf"}
-TEST_TYPES = {
-        "#1":"i32",
-        "#2":"u8**", 
-        "#3":"i32", 
-        "#4":"i32",
-        "#5":"i32",
-        "#6":"i32",
-        "#7":"i32",
-        "#8":"i32",
-        "#9":"i32",
-        "#10":"u8*",
-        "#11":"i32",
-        "#12":"i32",
-        "#13":"i32*",
-    }
-TEST_NAME = "test"
-TEST_INPUT_VARIABLES = ["#13", "#1", "#2"]
-TEST_TOKENS = ['#7', '=', '#1', '<', '2', ';',
-                'if', '#7', 
-                '{', '#10', '=', '"HELLO, WORLD!\\n"', ';',
-                '#3', 'call', '#10', ';', 
-                '#11', '=', '10', '*', '3', ';', 
-                '#12', '=', '#11', '-', '2', ';', 
-                '#8', '=', '#12', ';', 
-                '#13', 'access', '0', '=', '#8', ';', 
-                'return', ';', '}', 
-                'else', '{', '}', 
-                '#4', '=', '2', ';', 
-                '#5', '=', '0', ';', 
-                '#6', '=', '#4', '/', '#5', ';', 
-                '#9', '=', '#6', ';', 
-                '#13', 'access', '0', '=', '#9', ';', 
-                'return', ';'
-                ]
-TEST_FUNCTION = Function(TEST_NAME, TEST_INPUT_VARIABLES, TEST_TOKENS)
-COMPILED_CODE = IRToCDecompiler(TEST_FUNCTION, TEST_TYPES, TEST_INCLUDED_LIBRARIES, TEST_EXTERNAL_VARIABLES).generate_c_code()
+Example Use
 ```
-
-The resulting code in C has been checked with **cppcheck** and **GCC's -Wpedantic** to ensure it can hold up to the C standard, as well as check for portability issues across 64-bit operating systems. With the test cases we have now, the resulting code theoretically would also compile on a 32-bit system, but we have no way to know for sure at this time. 
+from ir_to_c_decompiler import IRToCDecompiler
+tokens = [...]  # List of Token instances
+libraries = ["stdio.h", "stdlib.h"]
+decompiler = IRToCDecompiler()
+c_code = decompiler.generate_c_code(tokens, libraries)
+print(c_code)
+```
